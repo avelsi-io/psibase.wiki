@@ -57,7 +57,7 @@ The principle is that it should not create a reason for anyone to defer upgradin
     4. Run a global search for the old version number. There are a bunch of hardcoded version numbers, especially in psibase package definitions, that `set-version` doesn’t update since they aren’t part of the main `rust/cargo/` package.
     5. Also run a build in order to auto-generate the version number changes to `Cargo.lock`.
 2. From the `rust/` directory, run `./scripts/publish.sh --dry-run` to gain confidence that the publish step after the final release will be successful. 
-3. *git merge* from `main` to the active release branch. If the branch doesn’t yet exist, _create it_.
+3. Create a pull request from `main` to the active release branch. If the branch doesn’t yet exist, _create it_.
 4. Create and push a new annotated tag (pointing at the merge commit from the previous step) using [semver](https://semver.org/) of the form: `vX.Y.Z` (or `vX.Y.Z-pre` if it is a prerelease). 
 *git tag -a vX.Y.Z -m "psibase version vX.Y.Z” (or “psibase prerelease version vX.Y.Z”)
 git push origin vX.Y.Z*
