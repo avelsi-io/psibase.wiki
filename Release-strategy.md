@@ -60,8 +60,8 @@ The principle is that it should not create a reason for anyone to defer upgradin
 3. Merge (directly or via pull request) from `main` to the active release branch. If the branch doesn’t yet exist, _create it_.
 4. Create and push a new annotated tag (pointing at the merge commit from the previous step) using [semver](https://semver.org/) of the form: `vX.Y.Z` (or `vX.Y.Z-pre` if it is a prerelease). 
 ```
-git tag -a vX.Y.Z -m "psibase prerelease version vX.Y.Z”
-git push origin vX.Y.Z
+git tag -a vX.Y.Z-pre -m "psibase prerelease version vX.Y.Z”
+git push origin vX.Y.Z-pre
 ```
 5. A GitHub workflow will automatically detect the new tag, build Psibase, upload the artifacts to a new **draft** release, generate a changelog, and trigger new builds for the various Docker images.
 6. Manually double-check the generated draft release in GitHub, officially release once it looks good.
