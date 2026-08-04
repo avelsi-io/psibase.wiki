@@ -1,6 +1,6 @@
 ```mermaid
 ---
-title: Psibase release strategy
+title: psibase release strategy
 ---
 gitGraph
    commit
@@ -49,12 +49,12 @@ The principle is that it should not create a reason for anyone to defer upgradin
 
 # Creating a release
 
-1. PR to `main` an update to the Psinode and Psibase version numbers
-    1. Psinode version number lives here: `/libraries/psibase/common/include/psibase/version.hpp`
+1. PR to `main` an update to the `psinode` and `psibase` version numbers
+    1. `psinode` version number lives here: `/libraries/psibase/common/include/psibase/version.hpp`
     2. Also there’s a new field in CMakeLists.txt used for setting package versions: `set(PSIBASE_VERSION "X.Y.Z")` 
     3. Change `psibase` version number from `/rust`  directory using:
     `./scripts/set-version.sh x.y.z` 
-    4. Run a global search for the old version number. There are a bunch of hardcoded version numbers, especially in psibase package definitions, that `set-version` doesn’t update since they aren’t part of the main `rust/cargo/` package.
+    4. Run a global search for the old version number. There are a bunch of hardcoded version numbers, especially in `psibase` package definitions, that `set-version` doesn’t update since they aren’t part of the main `rust/cargo/` package.
     5. Also run a build in order to auto-generate the version number changes to `Cargo.lock`.
 2. From the `rust/` directory, run `./scripts/publish.sh --dry-run` to gain confidence that the publish step after the final release will be successful. 
 3. Merge (directly or via pull request) from `main` to the active release branch. If the branch doesn’t yet exist, _create it_.
@@ -63,7 +63,7 @@ The principle is that it should not create a reason for anyone to defer upgradin
 git tag -a vX.Y.Z-pre -m "psibase prerelease version vX.Y.Z”
 git push origin vX.Y.Z-pre
 ```
-5. A GitHub workflow will automatically detect the new tag, build Psibase, upload the artifacts to a new **draft** release, generate a changelog, and trigger new builds for the various Docker images.
+5. A GitHub workflow will automatically detect the new tag, build `psibase`, upload the artifacts to a new **draft** release, generate a changelog, and trigger new builds for the various Docker images.
 6. Manually double-check the generated draft release in GitHub, officially release once it looks good.
     1. If it’s a prerelease, add the following disclaimer to the top of the changelog:
         ```markdown
